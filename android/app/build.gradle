@@ -1,0 +1,58 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+android {
+    namespace = "com.titanforge.titanforge_ai"
+    compileSdk = 35
+    ndkVersion = "25.1.8937393"
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    defaultConfig {
+        applicationId = "com.titanforge.titanforge_ai"
+        minSdk = 23
+        targetSdk = 35
+        versionCode = 1
+        versionName = "1.0"
+        
+        // ✅ ADD THIS - Prevents DEX method limit errors
+        multiDexEnabled true
+    }
+
+    // ✅ ADD THIS - Gives more memory for building
+    dexOptions {
+        javaMaxHeapSize "4g"
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.debug
+            // ✅ ADD THIS - Shrinks app size
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            // ✅ ADD THIS - Debug specific settings
+            debuggable true
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
+
+// ✅ ADD THIS - For multiDex support
+dependencies {
+    implementation 'androidx.multidex:multidex:2.0.1'
+}
